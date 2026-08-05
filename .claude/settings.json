@@ -1,0 +1,10 @@
+{
+	"hooks": {
+		"PostToolUse": [
+			{
+				"matcher": "Write|Edit",
+				"command": "powershell -Command \"$input = $env:CLAUDE_TOOL_INPUT | ConvertFrom-Json; npx prettier --write $input.file_path\""
+			}
+		]
+	}
+}
